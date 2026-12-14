@@ -15,7 +15,7 @@ jobs:
         run: |
           python3 -m pip install --quiet requests cryptography
           mkdir -p pkg
-          printf 'version: "0.1.0"\ndescription: h40 oidc probe\n' > pkg/idf_component.yml
+          printf 'version: "0.1.0"\ndescription: h40 oidc probe\nlicense: "Apache-2.0"\n' > pkg/idf_component.yml
           printf 'idf_component_register()\n' > pkg/CMakeLists.txt
           tar -C pkg -czf h40probe_0.1.0.tgz .
           ls -la h40probe_0.1.0.tgz
