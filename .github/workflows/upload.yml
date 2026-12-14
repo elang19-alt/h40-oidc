@@ -1,0 +1,22 @@
+name: h40 oidc probe
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build test component
+        run: |
+          python3 -m pip install --quiet requests cryptography
+          mkdir -p pkg
+          printf 'version: "0.1.0"\ndescription: h40 oidc probe\n' > pkg/idf_component.yml
+          tar -C pkg -czf h40probe_0.1.0.tgz .
+          ls -la h40probe_0.1.0.tgz
+      - name: matrix
+        run: python3 probe.py full
